@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rochamarmores.com.br/sitemap.xml
