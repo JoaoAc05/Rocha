@@ -1,4 +1,4 @@
-# Rocha Mármores e Interiores — LP v0.5
+# Rocha Mármores e Interiores — LP v0.6
 
 Landing page estática responsiva, preparada para hospedagem no GitHub Pages. Não requer instalação de dependências nem build. Abra `index.html` ou execute `python -m http.server 8000` nesta pasta para desenvolvimento local.
 
@@ -93,3 +93,19 @@ Documentação: [GitHub Pages, configuração de publicação](https://docs.gith
 - Galeria infinita: avanço automático a cada ~4,65 s (3,4 s de pausa e 1,25 s de transição), uma imagem por vez. Setas manuais, pausa/reprodução, filtros, toque e ampliação da foto permanecem disponíveis. A reprodução para ao focar com teclado, ao passar o cursor pela galeria e ao abrir uma imagem, e respeita a preferência por movimento reduzido. Interações manuais aguardam aproximadamente 11 s antes da retomada automática.
 - Ícones lineares de rota e localização, controles de toque e mapas responsivos.
 - Testes em navegador Chromium: desktop e larguras de 320, 390, 430 e 768 px. Verificado o layout dos iframes por substituição de conteúdo externo durante o teste; mapas reais dependem da disponibilização do Google Maps no navegador.
+
+## Versão 0.6 — transições e acessibilidade
+
+- A galeria passa a animar o trilho com transformações da Web Animations API, processadas pelo compositor, em desktop e mobile. A rolagem nativa permanece disponível para gestos horizontais. O cursor sobre as imagens e a rolagem vertical não bloqueiam mais a reprodução.
+- Reprodução automática ativa por padrão, respeitando a preferência do sistema por movimento reduzido. O botão de play/pausa foi removido; a caixa discreta "Movimento automático" permite desativar a reprodução quando necessário. As setas, os filtros e o loop infinito foram mantidos.
+- Rodapé: removida a seta do crédito de desenvolvimento.
+- Acessibilidade: contraste do subtítulo "Do primeiro contato à instalação" aumentado de 4,44:1 (#906023 sobre #EEE8DF) para 5,49:1 (#80521D sobre #EEE8DF). O texto secundário da mesma seção também recebeu a cor de contraste reforçado.
+- Diálogos e controles do menu e do visualizador 3D receberam melhorias de identificação, instruções de teclado e alvos de toque. As cópias visuais de projetos do loop não aparecem duplicadas na navegação por teclado.
+
+### Validação local de acessibilidade
+Lighthouse 12.8.2, Chromium 131, categoria Accessibility:
+- Mobile (v0.5): 96/100, falha `color-contrast` no subtítulo da seção de processo.
+- Mobile (v0.6): 100/100.
+- Desktop (v0.6): 100/100.
+
+Os mapas externos foram bloqueados durante essa auditoria local. O axe-core (regras WCAG 2 A/AA, WCAG 2.1 A/AA e boas práticas) não apontou violações na página após revelar as seções ou no modal de foto. Testes funcionais em larguras de 1440 e 390 px confirmaram a animação intermediária, o loop, as setas, os filtros, a abertura da imagem e ausência de erros JS; a preferência de movimento reduzido também foi verificada. A nota em produção deve ser medida novamente no PageSpeed Insights após publicar o código.
