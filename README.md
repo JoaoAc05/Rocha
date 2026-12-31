@@ -1,4 +1,4 @@
-# Rocha Mármores e Interiores — LP v0.6
+# Rocha Mármores e Interiores — LP v0.7
 
 Landing page estática responsiva, preparada para hospedagem no GitHub Pages. Não requer instalação de dependências nem build. Abra `index.html` ou execute `python -m http.server 8000` nesta pasta para desenvolvimento local.
 
@@ -109,3 +109,12 @@ Lighthouse 12.8.2, Chromium 131, categoria Accessibility:
 - Desktop (v0.6): 100/100.
 
 Os mapas externos foram bloqueados durante essa auditoria local. O axe-core (regras WCAG 2 A/AA, WCAG 2.1 A/AA e boas práticas) não apontou violações na página após revelar as seções ou no modal de foto. Testes funcionais em larguras de 1440 e 390 px confirmaram a animação intermediária, o loop, as setas, os filtros, a abertura da imagem e ausência de erros JS; a preferência de movimento reduzido também foi verificada. A nota em produção deve ser medida novamente no PageSpeed Insights após publicar o código.
+
+## Versão 0.7 — carrossel com deslocamento contínuo
+
+- Movimento automático ativo por padrão, sem caixa de seleção ou botão de play.
+- Translação animada da faixa de fotografias, sem salto por rolagem nativa, com repetição circular e setas para navegação manual.
+- Início em aproximadamente 400 ms após a galeria entrar na área visível; transição automática de 1,15 s entre projetos.
+- O contador de projetos permite pausar e retomar a apresentação sem controles adicionais visíveis. Respeita a preferência de movimento reduzido e pausa para navegação por teclado.
+- Verificação em Chromium: posições intermediárias e deslocamento geométrico confirmados em 1440 px e 390 px, incluindo navegação, repetição circular, filtros, modal, abertura local e movimento reduzido.
+- Lighthouse 12.8.2 local: acessibilidade 100/100 no mobile e desktop. O mapa externo foi isolado durante a auditoria; repetir PageSpeed Insights na URL de produção após publicação.

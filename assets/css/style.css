@@ -88,10 +88,7 @@ img.social-icon{background:none;mask:none;-webkit-mask:none;object-fit:contain;f
 .project-track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);grid-template-rows:1fr;gap:20px;width:100%;position:relative}
 .project-grid.is-sliding .project-track{will-change:transform}
 .project-track [data-clone]{cursor:pointer}
-.gallery-motion{display:flex;align-items:center;justify-content:center;gap:8px;color:#534a3c;font-size:12px;margin:12px auto 0;width:max-content;min-height:28px;cursor:pointer}
-.gallery-motion[hidden]{display:none}
-.gallery-motion input{width:17px;height:17px;accent-color:#80521d;margin:0;cursor:pointer}
-.gallery-motion input:focus-visible,.project-grid:focus-visible,.viewer:focus-visible{outline:3px solid #80521d;outline-offset:3px}
+.project-grid:focus-visible,.viewer:focus-visible{outline:3px solid #80521d;outline-offset:3px}
 .viewer:focus-visible{outline-color:#e4bc81;outline-offset:-3px}
 .project:focus-visible{outline-offset:-4px;outline-color:#fff}
 @media(max-width:800px){.project-track{grid-auto-columns:calc((100% - 14px)/2);gap:14px}}
@@ -103,3 +100,17 @@ img.social-icon{background:none;mask:none;-webkit-mask:none;object-fit:contain;f
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .viewer-actions button,.close-dialog{min-width:44px;min-height:44px}
 @media(max-width:420px){.viewer-actions{gap:4px}.viewer-bottom{max-width:44%}}
+
+/* v0.7: persistent sliding track shared by desktop and touch. No native horizontal
+   scroll or handoff between scroll and transforms, avoiding the desktop jump. */
+.project-grid{overflow:hidden;overflow:clip;touch-action:pan-y;scrollbar-width:none}
+.project-track{display:flex;flex-wrap:nowrap;gap:20px;width:100%;transform:translate3d(0,0,0);will-change:transform}
+.project-track .project{flex:0 0 calc((100% - 40px)/3);min-width:0;user-select:none; -webkit-user-drag:none}
+.project-track .project img{-webkit-user-drag:none}
+.project-track .project[hidden]{display:none!important}
+.gallery-controls #gallery-status{width:auto;min-width:112px;height:46px;padding:0 9px;font-size:13px;color:#4d4336;background:transparent;border:0;border-radius:3px;cursor:pointer;font-weight:400}
+.gallery-controls #gallery-status:hover:not([aria-disabled=true]){background:transparent;color:#4d4336;text-decoration:underline;text-underline-offset:3px}
+.gallery-controls #gallery-status[aria-disabled=true]{cursor:default}
+.gallery-controls #gallery-status.is-paused{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.project-track{gap:14px}.project-track .project{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:510px){.project-track{gap:12px}.project-track .project{flex-basis:82%}}
